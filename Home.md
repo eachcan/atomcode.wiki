@@ -1,1 +1,1 @@
-Welcome to the atomcode wiki!
+自己点右边的看看吧，因为框架太简单，没动力写文档。

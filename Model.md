@@ -13,7 +13,7 @@ class UserModel extends Model {
 	protected $_database = 'default';
 	
 	public function findByMobile($mobile) {
-		$this->where("mobile = :mobile", array('mobile' => $mobile));
+		$this->where("mobile", $mobile);
 		
 		return $this->findOne(true);
 	}
@@ -63,6 +63,8 @@ $quote = $this->quote("str'ing"); // "'str\\\'ing'"
 ```
 
 **清除之前设置的值**
+> 注意： 执行查询、更新、插入、删除等任何查询语句后，都会自动执行此方法
+
 ``` php
 $this->reset();
 ```
@@ -126,7 +128,15 @@ $this->where("id > :id OR create_time < :time"); // 直接加入条件
 
 $this->where("id = :id", array('id' => 1)); // 直接传入绑定的值
 
-// WHERE (id=:id) AND (id > :id OR create_time < :time) AND (id = :id)
+// 如果直接使用上面语句，相当于生成以下语句： WHERE (id=:id) AND (id > :id OR create_time < :time) AND (id = :id)
+
+// 对于 where in 的支持：
+$this->where("id in (::id)", array("id" => array(1, 2, 3)));
+// 相当于： WHERE id in (1, 2, 3)
+
+// 对于原生语句的支持：
+$this->where("name like '%::keyword%'", array('keyword' => 'a'));
+
 ```
 
 **指定字段**

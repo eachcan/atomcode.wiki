@@ -214,3 +214,30 @@ $this->delete(); // DELETE FROM table WHERE id=1;
 
 ### 插入时如果唯一键冲突则更新
 // 请参考源代码
+
+### 事务支持
+
+**启动一次事务**
+
+如果之前已经启动了一次事务，则不会有任何反应。启动一次事务的本质是关闭自动提交事务模式。
+
+如果启动了事务但中途中断执行而没有调用提交事务，则会自动回滚。
+
+请不要同时使用 mysql_query("begin transaction") 或 $model->query("begin transaction"); 或其他方式启动事务。否则将在每个链接单独启用事务。
+
+```php
+$this->beginTransaction();
+```
+
+**提交事务**
+
+提交事务，务必在启用事务后提交，否则没有任何作用
+
+```php
+$this->commit();
+```
+
+**回滚事务**
+```php
+$this->rollback();
+```

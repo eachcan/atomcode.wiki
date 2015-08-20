@@ -1,18 +1,17 @@
 目录结构
 =========
 
-这个正常用过的，一般都会。
-
-总共需要有三套目录： 框架的目录， 你自己的程序目录，你的入口文件和图片之前Web资源目录。分别如下：
+需要有三个独立目录： 框架的目录， 你自己的程序目录，你的入口文件和图片之前Web资源目录。分别如下：
 
     | atomcode
-    | app		# 这个名字无所谓
+    | app	# 这个名字无所谓
     | public	# 这个名字更无所谓，但是 Web 服务器一定要访问到
 
 `atomcode` `appp` 放在任意目录即可。所有这个级别的目录可以随便命名。
 
 ### Web 服务器
-为了使用像 http://www.example.com/user/login 这样的访问方法，可以为 Apache 或 nginx 加一个 rewrite：
+
+为了使用像 http://www.example.com/user/login 这样的URL 规则，可以为 Apache 或 nginx 加一个 rewrite：
 
 ### Apache
 
@@ -34,10 +33,18 @@ if (!-e $request_filename){
 
 ``` php
 <?php
-define('WWW_PATH', __DIR__); # 这个没什么，自己用着方便
-define('APP_PATH', realpath(__DIR__ . "/../app")); # 这个很重要，表示放你写的代码的地方
-define('CURRENT_TIME', time()); # 这个也就用着方便
-// 以下要设置环境了，环境的名字，即是要搜索配置文件所在的目录名，比如下面开发环境时，我们的配置应当放在： APP_PATH . "config/development/" 目录下，如果不存在则去 APP_PATH . "/config/" 目录下搜索。
+/*
+ * APP_PATH 目录就是我们项目目录，存放了 controller/model/view 等
+ */
+define('APP_PATH', realpath(__DIR__ . "/../app"));
+/*
+ * ENVIRONMENT 常量指的是配置文件目录名
+ *
+ * 请参考 https://github.com/eachcan/atomcode/wiki/configure
+ * 系统查找配置文件时，首先会从 APP_PATH . "config/" . ENVIRONMENT . "/" 目录查找，如果这个目录下不存在指定的配置文件，则会在 APP_PATH . "/config/" 目录下查找
+ *
+ * 我们在开发环境下创建了 .dev 文件，则此处会将 ENVIRONMEMNT 设置为 development， 在需要一个配置文件时，则会优先从 APP_PATH . "/config/development/" 目录下开始查找。
+ */
 if (file_exists(WWW_PATH . '/../../.dev')) {
 	define('ENVIRONMENT', 'development');
 } elseif (file_exists(WWW_PATH . '/../../.test')) {
@@ -45,15 +52,15 @@ if (file_exists(WWW_PATH . '/../../.dev')) {
 } else {
 	define('ENVIRONMENT', 'production');
 }
-// 非常重要，如果有命令行的话，没有的话就不重要了。
-chdir(WWW_PATH);
-// 不用说，太重要了。框架核心
+// 命名行模式必须有这行代码
+chdir(__DIR__);
+// 加载框架
 include './../atomcode/core.php';
-// 这个是自己加了个配置，其实也可以什么时候用什么时候加，因为用的地方多，也可以提前加
+// 系统自动会加载 config.php 那个配置文件，其他的则需要在此列出
 AtomCode::addConfig("database");
-// 这个是自己写的类，注册后，就可以放里面自动加载了
+// 系统已注册： models 目录其他的则需要自己注册
 AtomCode::registerAutoloadDir(APP_PATH . '/helpers');
-// 上面的事都干完了，就可以结束了，这一个就是结束配置，开始执行
+// 下面这么代码即是启动项目
 AtomCode::start();
 ```
 
@@ -101,5 +108,4 @@ php index.php controller/action key=val param
 ```
 
 这里的 `controller/action` 位置必须在这里，会直接调用到相应位置  `key` `val` 可以在 `$_GET` 中获得， 当然 `param` 也可以在 `$_GET` 中获得，只是值为空字符串
-
 

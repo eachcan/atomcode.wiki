@@ -70,7 +70,7 @@ $this->bind("id", 1); // 同下面一个
 $this->bind(array("id" => 1));
 
 // 绑定 like '%xx%' 类型的值
-$this->where("name like "::prefix%");
+$this->where("name like '::prefix%'");
 $this->bind("prefix", "赵");
 
 // 绑定 in (1, 2, 3) 类型的值
@@ -81,6 +81,11 @@ $this->bind("ids", array(1, 2, 3));
 **为值加引号**
 ``` php
 $quote = $this->quote("str'ing"); // "'str\\\'ing'"
+```
+
+**给一些值加上 `**
+``` php
+$this->quoteKey(array('user')); // array('`user`');
 ```
 
 **清除之前设置的值**
@@ -132,15 +137,6 @@ $this->clean();
 $this->lastInsertId();
 ```
 
-**给一些值加上 `**
-``` php
-$this->quoteKey(array('user')); // array('`user`');
-```
-
-
-
-
-
 ### 事务
 
 **开始一次事务**
@@ -180,6 +176,10 @@ $rows = $this->find(array('time' => time()));
 ``` php
 // where 之间，是使用 AND 进行连接的。如果使用了多个where，则会导致每次where时都会用括号包围起来。
 
+$this->where('id', 1);
+// where id=1
+
+// 传入占位符写法
 $this->where("id=:id"); // 直接传入一个占位符
 
 $this->where("id > :id OR create_time < :time"); // 直接加入条件
@@ -214,7 +214,8 @@ $this->from('xyz a'); // FROM xyz a
 
 **join, 连接表**
 ``` php
-$this->join('xyz a on a.id=tbl.id');
+$this->leftJoin('xyz a', 'a.id=tbl.id');
+// 还有 rightJoin、outerJoin、innerJoin
 ```
 
 **groupby**
@@ -265,7 +266,8 @@ $this->delete(); // DELETE FROM table WHERE id=1;
 ```
 
 ### 查询并插入到另一个表中
-// 暂未实现
+``` php
+$this->insertSelect();
 
 ### 批量插入
 // 暂未实现

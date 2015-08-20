@@ -137,26 +137,6 @@ $this->clean();
 $this->lastInsertId();
 ```
 
-### 事务
-
-**开始一次事务**
-> 此时你可以指定一个错误的模式，请参考： [PDO 常量]http://php.net/manual/zh/pdo.constants.php#PDO::ERRMODE_SILENT
-
-``` php
-$this->beginTransaction();
-// $this->beginTransaction(PDO::ERRMODE_SILENT);
-```
-
-**提交**
-```php
-$this->commit();
-```
-
-**回滚**
-``` php
-$this->rollback();
-```
-
 ### 查询(SELECT)操作
  > 在任何操作中，都和 PDO 保持一致，你在任何时间可以使用 PDO 相同的 SQL 语法。
 
@@ -268,6 +248,7 @@ $this->delete(); // DELETE FROM table WHERE id=1;
 ### 查询并插入到另一个表中
 ``` php
 $this->insertSelect();
+```
 
 ### 批量插入
 // 暂未实现
@@ -278,6 +259,8 @@ $this->insertSelect();
 ### 事务支持
 
 **启动一次事务**
+
+> 此时你可以指定一个错误的模式，请参考： [PDO 常量]http://php.net/manual/zh/pdo.constants.php#PDO::ERRMODE_SILENT
 
 如果之前已经启动了一次事务，则不会有任何反应。启动一次事务的本质是关闭自动提交事务模式。
 

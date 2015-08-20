@@ -1,4 +1,4 @@
-这可能是框架最复杂的部分。
+这是框架最复杂的部分。
 
 从一个简单的例子开始：
 
@@ -20,7 +20,7 @@ class UserModel extends Model {
 }
 ```
 
-没错，这就是对应数据表的一个映射。
+**每个数据表会对应一个模型。**
 
 先解释一下结构：
 
@@ -30,14 +30,25 @@ UserModel 对应 user 表，LoginFailLogModel 则对应 login_fail_log 表。如
 
 ### 字段声明
 
-没有特别的用途，会自动提示，防止你写错而已。
+要列出所有的数据库字段，并建议声明为 `public`，主要是：
+1. 便于编辑器给出提示
+2. 插入的时候，如果字段不在此列表中，则不会被插入到数据库，但在条件语句中的字段名则不受此限制。
 
 **$_primary** 表示主键，会在不指定主键的某些情况下以此为主键，默认为 id
 
 **$_database** 对应数据库，数据库配置即为： $config['db'][$_database] 项所指的内容。默认为 default
 
+**$_table** 表示表名，如果配置文件中指定了前缀，则在使用的时候会自动加上前缀。
+
+如果要直接指定表名，则需要重写方法：
+``` php
+	public function getUsingTable() {
+		return "my_table_name";
+	}
+```
+
 ### 执行 SQL 语句
-框架使用的是 PDO，所以要用SQL语句，请先了解 PDO 如何工作
+> 框架使用的是 PDO，所以要用SQL语句，请先了解 PDO 如何工作 [PDO](http://php.net/pdo)
 
 ``` php
 $sql = "SELECT * FROM user WHERE id=:id";
@@ -51,10 +62,20 @@ $rows = $result->fetchAll(PDO::FETCH_ASSOC);
 ### 一些前置知识
 
 **绑定参数**
+
 ``` php
+// 一般绑定方法
 $this->where("id=:id");
 $this->bind("id", 1); // 同下面一个
 $this->bind(array("id" => 1));
+
+// 绑定 like '%xx%' 类型的值
+$this->where("name like "::prefix%");
+$this->bind("prefix", "赵");
+
+// 绑定 in (1, 2, 3) 类型的值
+$this->where("id in (::ids)");
+$this->bind("ids", array(1, 2, 3));
 ```
 
 **为值加引号**
@@ -101,7 +122,44 @@ $this->getUsingTable(); // prefix_user
 $this->affectRows(); // 1
 ```
 
-其他的请去看源码吧，一般情况下这些够用了
+**清理设置过的值**
+``` php
+$this->clean();
+```
+
+**上次插入行的ID**
+``` php
+$this->lastInsertId();
+```
+
+**给一些值加上 `**
+``` php
+$this->quoteKey(array('user')); // array('`user`');
+```
+
+
+
+
+
+### 事务
+
+**开始一次事务**
+> 此时你可以指定一个错误的模式，请参考： [PDO 常量]http://php.net/manual/zh/pdo.constants.php#PDO::ERRMODE_SILENT
+
+``` php
+$this->beginTransaction();
+// $this->beginTransaction(PDO::ERRMODE_SILENT);
+```
+
+**提交**
+```php
+$this->commit();
+```
+
+**回滚**
+``` php
+$this->rollback();
+```
 
 ### 查询(SELECT)操作
  > 在任何操作中，都和 PDO 保持一致，你在任何时间可以使用 PDO 相同的 SQL 语法。

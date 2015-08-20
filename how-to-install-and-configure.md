@@ -4,11 +4,11 @@
 这个正常用过的，一般都会。
 
 总共需要有三套目录： 框架的目录， 你自己的程序目录，你的入口文件和图片之前Web资源目录。分别如下：
-```
-| atomcode
-| app		# 这个名字无所谓
-| public	# 这个名字更无所谓，但是 Web 服务器一定要访问到
-```
+
+    | atomcode
+    | app		# 这个名字无所谓
+    | public	# 这个名字更无所谓，但是 Web 服务器一定要访问到
+
 `atomcode` `appp` 放在任意目录即可。所有这个级别的目录可以随便命名。
 
 ### Web 服务器
@@ -16,12 +16,11 @@
 
 ### Apache
 
-```
-RewriteEngine on
-RewriteCond %{REQUEST_FILENAME} !-d
-RewriteCond %{REQUEST_FILENAME} !-f
-RewriteRule ^(.*)$ index.php?_url=/$1 [QSA,L]
-```
+    RewriteEngine on
+    RewriteCond %{REQUEST_FILENAME} !-d
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteRule ^(.*)$ index.php?_url=/$1 [QSA,L]
+
 
 ### nignx
 ```

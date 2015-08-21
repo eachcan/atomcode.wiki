@@ -8,7 +8,7 @@
 
 [入口文件](entrance-file)
 
-[命名约定](name-regulation)
+[命名约定](Naming regulation)
 
 [配置文件](configure)
 

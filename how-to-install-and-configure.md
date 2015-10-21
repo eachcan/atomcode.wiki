@@ -78,13 +78,13 @@ $config['route']['default_controller'] = "index"; # route 部分太简单不说�
 $config['route']['default_action'] = "index";
 $config['route']['default_module'] = ""; # module的意思是可以给控制器增加子目录，比如： data/activity/public/message/list 这个module 就是 data/activity/public， controller 是 message， action是list
 $config['route']['url_param'] = "_url"; # 这个影响 rewrite 时的配置而已，按我的来吧
+// 这个一般不用管，但是如果使用 url("user/list") 这种方式生成url或者 redirect 的时候，并且入口文件并不在网站根目录时有用
+$config['route']['base'] = "/";
 
 $config['view']['dir'] = APP_PATH . '/view'; # 呵呵
 $config['view']['ext'] = '.phtml'; # 呵呵
 // 正则匹配允许哪些域名使用本站提供的接口
 $config['view']['ajax-origen'] = "";
-// 这个一般不用管，但是如果使用 url("user/list") 这种方式生成url或者 redirect 的时候，并且入口文件并不在网站根目录时有用
-$config['view']['base'] = "/";
 
 $config['session']['mode'] = 'php'; // php | db
 $config['session']['order'] = 'r'; // r | g | p | c, 表示 $_REQUEST, $_GET, $_POST, $_COOKIE

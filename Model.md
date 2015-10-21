@@ -222,6 +222,14 @@ $this->limit(10); // limit 10
 $this->limit(10, 9990); // limit 9990, 10
 ```
 
+我们一般在分页的时候会使用 limit 但如果想知道全部行数，又要去掉 limit 再 count 一次。现在不需要了，只需要：
+```php
+$this->prepareFoundRows();
+$this->limit(10, 20);
+$rows = $this->find();
+$total = $this->getFoundRows(); # foundRows() also.
+```
+
 ### 插入数据
 ``` php
 $this->insert(array('id' => 1, 'name' => 'Eachcan')); // INSERT table (id, name) VALUES (1, 'Eachcan');

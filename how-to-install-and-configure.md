@@ -76,14 +76,20 @@ $config['logdir'] = APP_PATH . '/logs'; # 要记的话记到哪儿
 
 $config['route']['default_controller'] = "index"; # route 部分太简单不说了
 $config['route']['default_action'] = "index";
-$config['route']['default_module'] = "";
+$config['route']['default_module'] = ""; # module的意思是可以给控制器增加子目录，比如： data/activity/public/message/list 这个module 就是 data/activity/public， controller 是 message， action是list
 $config['route']['url_param'] = "_url"; # 这个影响 rewrite 时的配置而已，按我的来吧
 
 $config['view']['dir'] = APP_PATH . '/view'; # 呵呵
 $config['view']['ext'] = '.phtml'; # 呵呵
+// 正则匹配允许哪些域名使用本站提供的接口
+$config['view']['ajax-origen'] = "";
+// 这个一般不用管，但是如果使用 url("user/list") 这种方式生成url或者 redirect 的时候，并且入口文件并不在网站根目录时有用
+$config['view']['base'] = "/";
 
+$config['session']['mode'] = 'php'; // php | db
+$config['session']['order'] = 'r'; // r | g | p | c, 表示 $_REQUEST, $_GET, $_POST, $_COOKIE
 $config['session']['key'] = "sid";
-$config['session']['db'] = "default"; # 要不设置这个，就不用数据库存了。暂时没有别的选择，要么系统的，要么数据库的。
+$config['session']['db'] = "default"; # 使用哪组数据库配置存
 ```
 
 再写一个数据库的，因为是内置的，格式不能乱：
@@ -108,4 +114,3 @@ php index.php controller/action key=val param
 ```
 
 这里的 `controller/action` 位置必须在这里，会直接调用到相应位置  `key` `val` 可以在 `$_GET` 中获得， 当然 `param` 也可以在 `$_GET` 中获得，只是值为空字符串
-
